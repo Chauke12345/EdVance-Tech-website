@@ -7,7 +7,28 @@
     <meta name="theme-color" content="#030b18">
     <link rel="manifest" href="/static/manifest.webmanifest">
     <meta name="description" content="{% block meta_description %}EdVance Tech builds websites, web applications and business systems for growing businesses in South Africa.{% endblock %}">
+{% if request.path|slice:":8" == "/portal/" or request.path|slice:":7" == "/staff/" or request.path|slice:":7" == "/admin/" %}
+    <meta name="robots" content="noindex, follow">
+{% else %}
+    <link rel="canonical" href="https://edvancetech.co.za{{ request.path }}">
+{% endif %}
     <meta name="google-site-verification" content="FCz6N2RKms-Slb0QCoMHbirlM5OLGf5iLdNxhB6LN2E">
+
+{% if request.path|slice:":8" != "/portal/" and request.path|slice:":7" != "/staff/" and request.path|slice:":7" != "/admin/" %}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "https://edvancetech.co.za/#organization",
+        "name": "EdVance Tech",
+        "url": "https://edvancetech.co.za/",
+        "logo": "https://edvancetech.co.za{% static 'images/EdVance-Mark.png' %}",
+        "email": "edvancetechsolutions@gmail.com",
+        "description": "EdVance Tech builds websites, web applications and business systems for growing businesses in South Africa."
+    }
+    </script>
+{% endif %}
+
     <title>{% block title %}EdVance Tech | Digital Solutions{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     {% block extra_head %}{% endblock %}

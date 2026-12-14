@@ -9,6 +9,6 @@ Disallow: /admin/
 Disallow: /portal/
 Disallow: /staff/
 
-Sitemap: https://edvance-tech-website-production.up.railway.app/sitemap.xml
+Sitemap: https://edvancetech.co.za/sitemap.xml
 """
     return HttpResponse(content, content_type="text/plain")

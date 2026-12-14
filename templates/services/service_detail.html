@@ -1,0 +1,121 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ service.seo_title }}{% endblock %}
+{% block meta_description %}{{ service.seo_description }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <p class="breadcrumb">
+            <a href="/">Home</a> /
+            <a href="{% url 'service_list' %}">Services</a> /
+            {{ service.name }}
+        </p>
+
+        <p class="eyebrow">EdVance Tech Services</p>
+
+        <h1>{{ service.name }} <span class="gradient-text">for your business.</span></h1>
+
+        <p class="lead">{{ service.intro }}</p>
+
+        <a class="btn btn-primary" href="/contact/">Discuss your project &rarr;</a>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="content-grid">
+            <article class="content-card">
+                <p class="eyebrow">What we offer</p>
+                <h2>Solutions built around your needs</h2>
+                <p>{{ service.details }}</p>
+            </article>
+
+            <article class="content-card">
+                <p class="eyebrow">Who we help</p>
+                <h2>Designed for your business</h2>
+                <p>{{ service.ideal_for }}</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <p class="eyebrow">Key capabilities</p>
+        <h2>What your solution can include</h2>
+
+        <div class="content-grid">
+            {% for benefit in service.benefits %}
+            <article class="content-card">
+                <p>{{ benefit }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+<section class="section">
+    <div class="container">
+        <p class="eyebrow">Practical applications</p>
+        <h2>How businesses can use this service</h2>
+        <div class="content-grid">
+            {% for use_case in service.use_cases %}
+            <article class="content-card">
+                <p>{{ use_case }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <p class="eyebrow">Our approach</p>
+        <h2>A clear process from planning to handover</h2>
+        <div class="content-grid">
+            {% for step in service.project_process %}
+            <article class="content-card">
+                <p>{{ forloop.counter }}. {{ step }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <p class="eyebrow">Frequently asked questions</p>
+        <h2>Questions about {{ service.name|lower }}</h2>
+        <div class="content-grid">
+            {% for faq in service.faqs %}
+            <article class="content-card">
+                <h3>{{ faq.question }}</h3>
+                <p>{{ faq.answer }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section-tight">
+    <div class="container">
+        <div class="cta">
+            <div>
+                <p class="eyebrow">Ready to get started?</p>
+                <h2>Let's discuss your {{ service.name|lower }} project.</h2>
+                <p>Tell us what your business needs and we'll discuss a suitable solution.</p>
+            </div>
+            <a class="btn btn-primary" href="/contact/">Request a quote &rarr;</a>
+        </div>
+    </div>
+</section>
+
+<section class="section-tight">
+    <div class="container">
+        <p><a href="{% url 'service_list' %}">&larr; Explore all EdVance Tech services</a></p>
+    </div>
+</section>
+{% endblock %}

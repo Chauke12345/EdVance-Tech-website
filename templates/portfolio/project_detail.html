@@ -1,8 +1,9 @@
 ﻿{% extends "base.html" %}
 {% load static %}
 
-{% block title %}{{ project.name }} | EdVance Tech{% endblock %}
-{% block meta_description %}{{ project.description }} Learn about the problem solved, features and technology behind {{ project.name }}.{% endblock %}
+{% block title %}{{ project.seo_title }}{% endblock %}
+{% block meta_description %}{{ project.seo_description }}{% endblock %}
+
 
 {% block content %}
 <section class="page-hero">
@@ -95,6 +96,41 @@
             <p class="eyebrow">06 / Business impact</p>
             <h2>Value delivered</h2>
             <p>{{ project.business_value }}</p>
+        </article>
+    </div>
+</section>
+
+
+<section class="section">
+    <div class="container">
+        <article class="content-card">
+            <p class="eyebrow">Related services</p>
+            <h2>Explore services behind this type of solution</h2>
+
+            {% if project.slug == "airxpress-eats" %}
+                <p><a href="{% url 'service_detail' slug='web-application-development' %}">Web application development</a></p>
+                <p><a href="{% url 'service_detail' slug='business-management-systems' %}">Business management systems</a></p>
+
+            {% elif project.slug == "carwash-connect" %}
+                <p><a href="{% url 'service_detail' slug='custom-software-development' %}">Custom software development</a></p>
+                <p><a href="{% url 'service_detail' slug='business-management-systems' %}">Business management systems</a></p>
+
+            {% elif project.slug == "amlo-shoes" %}
+                <p><a href="{% url 'service_detail' slug='ecommerce-development' %}">E-commerce development</a></p>
+
+            {% elif project.slug == "injabulo-clinic" %}
+                <p><a href="{% url 'service_detail' slug='website-development' %}">Business website development</a></p>
+                <p><a href="{% url 'service_detail' slug='online-booking-systems' %}">Online booking systems</a></p>
+
+            {% elif project.slug == "triple-s-safety-solutions" %}
+                <p><a href="{% url 'service_detail' slug='website-development' %}">Business website development</a></p>
+
+            {% elif project.slug == "auto-tracker" %}
+                <p><a href="{% url 'service_detail' slug='custom-software-development' %}">Custom software development</a></p>
+                <p><a href="{% url 'service_detail' slug='web-application-development' %}">Web application development</a></p>
+            {% endif %}
+
+            <p><a href="{% url 'service_list' %}">View all EdVance Tech services &rarr;</a></p>
         </article>
     </div>
 </section>

@@ -1,4 +1,5 @@
-﻿from django.shortcuts import render
+﻿
+from django.shortcuts import render
 from django.http import Http404
 
 
@@ -7,6 +8,11 @@ PROJECTS = [
         "slug": "airxpress-eats",
         "name": "AirXpress Eats",
         "category": "Food ordering and delivery platform",
+        "seo_title": "Food Ordering & Delivery Software | AirXpress Eats",
+        "seo_description": (
+            "Explore AirXpress Eats, a digital food ordering and delivery "
+            "platform connecting customers, restaurants and delivery drivers."
+        ),
         "description": (
             "A multi-business food ordering and delivery platform that connects "
             "customers, restaurants and delivery drivers through one digital system."
@@ -60,6 +66,11 @@ PROJECTS = [
         "slug": "amlo-shoes",
         "name": "AMLO Shoes",
         "category": "Footwear retail and e-commerce",
+        "seo_title": "Footwear Retail & E-commerce Website | AMLO Shoes",
+        "seo_description": (
+            "Discover the AMLO Shoes online footwear retail experience, "
+            "featuring a digital product catalogue and customer enquiry pathway."
+        ),
         "description": (
             "A digital footwear retail experience designed to present shoe "
             "products online and make it easier for customers to explore a collection."
@@ -105,6 +116,11 @@ PROJECTS = [
         "slug": "injabulo-clinic",
         "name": "Injabulo Clinic",
         "category": "Healthcare website and appointment platform",
+        "seo_title": "Clinic Website & Online Appointments | Injabulo Clinic",
+        "seo_description": (
+            "Explore a clinic website and appointment platform with online "
+            "bookings, clinic information and staff management tools."
+        ),
         "description": (
             "A clinic website and management platform that brings together "
             "service information, appointment requests, clinic content and "
@@ -158,6 +174,11 @@ PROJECTS = [
         "slug": "triple-s-safety-solutions",
         "name": "Triple S Safety Solutions",
         "category": "Corporate website and business services",
+        "seo_title": "Corporate Website & Business Services | Triple S",
+        "seo_description": (
+            "Explore the Triple S Safety Solutions website, presenting "
+            "safety-related services, business information and customer enquiries."
+        ),
         "description": (
             "A business website presenting Triple S Safety Solutions and its "
             "safety-related and business service offering."
@@ -205,6 +226,11 @@ PROJECTS = [
         "slug": "carwash-connect",
         "name": "Carwash Connect",
         "category": "Car wash operations and management platform",
+        "seo_title": "Car Wash Management Software | Carwash Connect",
+        "seo_description": (
+            "Discover Carwash Connect, software for managing vehicle registration, "
+            "wash queues, payments, staff and daily car wash operations."
+        ),
         "description": (
             "A car wash management platform that helps operators register "
             "customers and vehicles, manage a live wash queue, record payments "
@@ -261,6 +287,11 @@ PROJECTS = [
         "slug": "auto-tracker",
         "name": "Auto Tracker",
         "category": "Vehicle management solution",
+        "seo_title": "Vehicle Management Application | Auto Tracker",
+        "seo_description": (
+            "Explore Auto Tracker, a digital vehicle management application "
+            "designed to organise vehicle information and related workflows."
+        ),
         "description": (
             "A vehicle-focused digital solution intended to bring vehicle "
             "information and management tools into one accessible application."
