@@ -42,3 +42,6 @@ def contact(request):
         'form': form,
         'submitted': submitted,
     })
+
+def company_policies(request):
+    return render(request, 'core/company_policies.html')

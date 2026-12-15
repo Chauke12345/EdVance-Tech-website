@@ -16,6 +16,7 @@ class StaticViewSitemap(Sitemap):
             "about",
             "packages",
             "contact",
+            "company_policies",
             "service_list",
             "project_list",
         ]
