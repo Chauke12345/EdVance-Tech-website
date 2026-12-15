@@ -11,7 +11,7 @@ from client_portal.quotation_models import Quotation
 from contracts.models import Contract
 
 
-@staff_member_required(login_url="/portal/login/")
+@staff_member_required(login_url="/owner/login/")
 def staff_dashboard(request):
     context = {
         "total_clients": User.objects.filter(is_staff=False).count(),
@@ -28,7 +28,7 @@ def staff_dashboard(request):
     return render(request, "core/staff_dashboard.html", context)
 
 
-@staff_member_required(login_url="/portal/login/")
+@staff_member_required(login_url="/owner/login/")
 def staff_enquiry_list(request):
     enquiries = Enquiry.objects.all()
     search = request.GET.get("q", "").strip()
@@ -61,7 +61,7 @@ def staff_enquiry_list(request):
     return render(request, "core/staff_enquiry_list.html", context)
 
 
-@staff_member_required(login_url="/portal/login/")
+@staff_member_required(login_url="/owner/login/")
 def staff_enquiry_detail(request, enquiry_id):
     enquiry = get_object_or_404(Enquiry, pk=enquiry_id)
     return render(
@@ -71,7 +71,7 @@ def staff_enquiry_detail(request, enquiry_id):
     )
 
 
-@staff_member_required(login_url="/portal/login/")
+@staff_member_required(login_url="/owner/login/")
 @require_POST
 def staff_enquiry_review(request, enquiry_id):
     enquiry = get_object_or_404(Enquiry, pk=enquiry_id)
@@ -92,7 +92,7 @@ def staff_enquiry_review(request, enquiry_id):
 from django.core.paginator import Paginator
 
 
-@staff_member_required(login_url="/portal/login/")
+@staff_member_required(login_url="/owner/login/")
 def staff_client_list(request):
     clients = User.objects.filter(is_staff=False).order_by("-date_joined")
 
@@ -133,7 +133,7 @@ def staff_client_list(request):
     return render(request, "core/staff_client_list.html", context)
 
 
-@staff_member_required(login_url="/portal/login/")
+@staff_member_required(login_url="/owner/login/")
 def staff_client_detail(request, client_id):
     client = get_object_or_404(
         User,
@@ -167,7 +167,7 @@ from django.utils import timezone
 from core.forms import StaffQuotationForm
 
 
-@staff_member_required(login_url="/portal/login/")
+@staff_member_required(login_url="/owner/login/")
 def staff_quotation_list(request):
     quotations = Quotation.objects.select_related(
         "project", "project__client"
@@ -210,7 +210,7 @@ def staff_quotation_list(request):
     return render(request, "core/staff_quotation_list.html", context)
 
 
-@staff_member_required(login_url="/portal/login/")
+@staff_member_required(login_url="/owner/login/")
 def staff_quotation_create(request):
     if request.method == "POST":
         form = StaffQuotationForm(request.POST)
@@ -233,7 +233,7 @@ def staff_quotation_create(request):
     )
 
 
-@staff_member_required(login_url="/portal/login/")
+@staff_member_required(login_url="/owner/login/")
 def staff_quotation_detail(request, quotation_id):
     quotation = get_object_or_404(
         Quotation.objects.select_related("project", "project__client"),
@@ -322,7 +322,7 @@ def staff_quotation_detail(request, quotation_id):
 # STAFF PROJECT MANAGEMENT
 # ==========================================================
 
-@staff_member_required(login_url="/portal/login/")
+@staff_member_required(login_url="/owner/login/")
 def staff_project_list(request):
     projects = ProjectRequest.objects.select_related("client").all()
 
@@ -367,7 +367,7 @@ def staff_project_list(request):
     return render(request, "core/staff_project_list.html", context)
 
 
-@staff_member_required(login_url="/portal/login/")
+@staff_member_required(login_url="/owner/login/")
 def staff_project_detail(request, project_id):
     project = get_object_or_404(
         ProjectRequest.objects.select_related("client"),
@@ -406,3 +406,27 @@ def staff_project_detail(request, project_id):
 
     return render(request, "core/staff_project_detail.html", context)
 
+
+# ==========================================================
+# EDVANCE TECH OWNER LOGIN
+# ==========================================================
+
+def owner_login(request):
+    from django.contrib.auth import login
+    from core.forms import OwnerAuthenticationForm
+
+    if request.user.is_authenticated and request.user.is_staff:
+        return redirect("staff_dashboard")
+
+    form = OwnerAuthenticationForm(
+        request,
+        data=request.POST if request.method == "POST" else None,
+    )
+
+    if request.method == "POST" and form.is_valid():
+        login(request, form.get_user())
+        return redirect("staff_dashboard")
+
+    return render(request, "core/owner_login.html", {
+        "form": form,
+    })

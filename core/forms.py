@@ -101,3 +101,32 @@ class StaffQuotationForm(forms.ModelForm):
                 "Deposit percentage must be between 0 and 100."
             )
         return value
+
+# ==========================================================
+# EDVANCE TECH OWNER LOGIN FORM
+# ==========================================================
+
+from django.contrib.auth.forms import AuthenticationForm
+from django.core.exceptions import ValidationError
+
+
+class OwnerAuthenticationForm(AuthenticationForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["username"].widget.attrs.update({
+            "autocomplete": "username",
+            "placeholder": "Owner username",
+        })
+        self.fields["password"].widget.attrs.update({
+            "autocomplete": "current-password",
+            "placeholder": "Password",
+        })
+
+    def confirm_login_allowed(self, user):
+        super().confirm_login_allowed(user)
+
+        if not user.is_staff:
+            raise ValidationError(
+                "Access denied. This login is for authorised staff only.",
+                code="staff_required",
+            )

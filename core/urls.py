@@ -24,3 +24,8 @@ urlpatterns = [
     path('staff/projects/', staff_views.staff_project_list, name='staff_project_list'),
     path('staff/projects/<int:project_id>/', staff_views.staff_project_detail, name='staff_project_detail'),
 ]
+
+# Dedicated EdVance Tech owner authentication
+urlpatterns += [
+    path('owner/login/', staff_views.owner_login, name='owner_login'),
+]

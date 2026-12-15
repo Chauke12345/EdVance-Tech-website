@@ -1,0 +1,44 @@
+﻿{% extends "base.html" %}
+{% block title %}Owner Login | EdVance Tech{% endblock %}
+
+{% block content %}
+<section class="client-auth-section">
+    <div class="client-auth-card">
+        <div class="client-auth-heading">
+            <span class="eyebrow">EDVANCE TECH · SECURE ACCESS</span>
+            <h1>Owner Login</h1>
+            <p>Authorised personnel only. Sign in to access the management dashboard.</p>
+        </div>
+
+        <form method="post" class="client-auth-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-error">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="form-group">
+                <label for="{{ form.username.id_for_label }}">Owner Username</label>
+                {{ form.username }}
+                {{ form.username.errors }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.password.id_for_label }}">Password</label>
+                {{ form.password }}
+                {{ form.password.errors }}
+            </div>
+
+            <button type="submit" class="btn btn-primary">Secure Sign In</button>
+        </form>
+
+        <div class="client-auth-footer">
+            <a href="{% url 'home' %}">Return to EdVance Tech</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
