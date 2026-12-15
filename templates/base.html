@@ -5,7 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#030b18">
+{% if request.path|slice:":8" == "/portal/" %}
+    <link rel="manifest" href="/static/portal.webmanifest">
+{% else %}
     <link rel="manifest" href="/static/manifest.webmanifest">
+{% endif %}
     <meta name="description" content="{% block meta_description %}EdVance Tech builds websites, web applications and business systems for growing businesses in South Africa.{% endblock %}">
 {% if request.path|slice:":8" == "/portal/" or request.path|slice:":7" == "/staff/" or request.path|slice:":7" == "/admin/" %}
     <meta name="robots" content="noindex, follow">
@@ -126,8 +130,14 @@
 <script>
 if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
+        {% if request.path|slice:":8" == "/portal/" %}
+        navigator.serviceWorker.register("/portal/service-worker.js", {
+            scope: "/portal/"
+        }).catch(error => console.error("EdVance portal service worker:", error));
+        {% else %}
         navigator.serviceWorker.register("/static/js/service-worker.js")
             .catch(error => console.error("EdVance service worker:", error));
+        {% endif %}
     });
 }
 </script>

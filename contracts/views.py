@@ -35,7 +35,7 @@ def contract_detail(request, contract_id):
     if not request.user.is_staff and contract.client_id != request.user.id:
         return HttpResponseForbidden("You cannot access this contract.")
 
-    if contract.status == "Sent":
+    if contract.status == "Sent" and request.method == "GET":
         contract.status = "Viewed"
         contract.viewed_at = timezone.now()
         contract.save(update_fields=["status", "viewed_at", "updated_at"])

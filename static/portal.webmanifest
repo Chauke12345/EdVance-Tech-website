@@ -1,0 +1,19 @@
+{
+    "id": "/portal/",
+    "name": "EdVance Tech Client Portal",
+    "short_name": "EdVance Portal",
+    "description": "Manage your EdVance Tech projects, quotations, contracts and messages.",
+    "start_url": "/portal/dashboard/",
+    "scope": "/portal/",
+    "display": "standalone",
+    "background_color": "#030b18",
+    "theme_color": "#030b18",
+    "icons": [
+        {
+            "src": "/static/images/EdVance-Mark.png",
+            "sizes": "any",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ]
+}
